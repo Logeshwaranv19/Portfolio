@@ -1,6 +1,37 @@
-import { Briefcase, Calendar, CheckCircle2, Building2, ShieldCheck, Layers, ExternalLink } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  Award,
+  Briefcase,
+  Calendar,
+  CheckCircle2,
+  Building2,
+  ShieldCheck,
+  Layers,
+  ExternalLink,
+  ZoomIn,
+  X,
+  BadgeCheck,
+} from 'lucide-react';
 
 export function ExperienceSection() {
+  const [isCertOpen, setIsCertOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isCertOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsCertOpen(false);
+      }
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isCertOpen]);
+
   const techStack = [
     'Python',
     'FastAPI',
@@ -82,14 +113,14 @@ export function ExperienceSection() {
               </div>
 
               <div className="flex items-center gap-2 text-zinc-400 font-mono text-sm font-semibold bg-white/5 border border-white/10 px-4 py-2 rounded-xl self-start lg:self-center">
-                <Calendar className="w-4 h-4 text-purple-400" />
-                <span>July 2026 — September 2026</span>
+                <Calendar className="w-4 h-4 text-purple-400 shrink-0" />
+                <span>July 15, 2026 — September 20, 2026</span>
               </div>
             </div>
 
             {/* Description Paragraph */}
             <div className="py-6 text-zinc-300 leading-relaxed text-base">
-              Completed an intensive two-month software development internship through <strong className="text-white">Infosys Springboard</strong>, gaining practical experience in full-stack web application development, backend systems engineering, database management, and team-driven agile workflows.
+              Completed <strong className="text-white">Internship 7.0 (B2)</strong> — <em>Intelligent Construction Project Management Platform with Real-Time Site Monitoring Assistance</em> — through <strong className="text-white">Infosys Springboard</strong>, gaining practical experience in full-stack web application development, backend systems engineering, database management, and team-driven agile workflows.
             </div>
 
             {/* Project Showcase & Image Grid */}
@@ -183,10 +214,172 @@ export function ExperienceSection() {
               </div>
             </div>
 
+            {/* Internship Certificate Showcase */}
+            <div className="mt-10 pt-10 border-t border-white/10">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
+                    <Award className="w-5 h-5 text-emerald-400" />
+                  </div>
+                  <div>
+                    <h4 className="text-lg sm:text-xl font-extrabold text-white tracking-tight">
+                      Certificate of Completion
+                    </h4>
+                    <p className="text-xs font-mono text-zinc-400 uppercase tracking-wider">
+                      Infosys Springboard • Verified Credential
+                    </p>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-semibold">
+                  <BadgeCheck className="w-3.5 h-3.5" />
+                  Issued Nov 6, 2026
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+                {/* Certificate Image Preview */}
+                <button
+                  type="button"
+                  onClick={() => setIsCertOpen(true)}
+                  aria-label="Enlarge Infosys Springboard internship certificate"
+                  className="lg:col-span-7 group/cert relative rounded-2xl border border-white/15 bg-white p-2 sm:p-3 overflow-hidden shadow-2xl text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-500/60"
+                >
+                  <div className="relative overflow-hidden rounded-xl bg-white flex items-center justify-center">
+                    <img
+                      src="/images/internship-certificate.png"
+                      alt="Infosys Springboard Internship 7.0 (B2) Certificate of Completion presented to Logeshwaran V"
+                      className="w-full h-auto object-contain transition-transform duration-500 group-hover/cert:scale-[1.02]"
+                    />
+                    <div className="absolute inset-0 bg-black/0 group-hover/cert:bg-black/35 transition-colors duration-300 flex items-center justify-center">
+                      <span className="opacity-0 group-hover/cert:opacity-100 transition-opacity duration-300 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0c0c14]/90 border border-white/20 text-white text-xs font-mono font-semibold shadow-xl">
+                        <ZoomIn className="w-4 h-4 text-purple-400" />
+                        Click to enlarge
+                      </span>
+                    </div>
+                  </div>
+                </button>
+
+                {/* Certificate Metadata & Actions */}
+                <div className="lg:col-span-5 flex flex-col justify-between bg-white/[0.03] border border-white/10 rounded-2xl p-5 sm:p-6">
+                  <div className="space-y-4">
+                    <div>
+                      <span className="text-[11px] font-mono uppercase tracking-widest text-purple-400 font-bold">
+                        Program
+                      </span>
+                      <p className="mt-1 text-base font-bold text-white leading-snug">
+                        Internship 7.0 (B2) — Intelligent Construction Project Management Platform with Real-Time Site Monitoring Assistance
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 pt-3 border-t border-white/10 text-sm">
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="text-zinc-500 font-mono text-xs uppercase shrink-0">Awarded To</span>
+                        <span className="text-zinc-200 font-semibold text-right">Logeshwaran V</span>
+                      </div>
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="text-zinc-500 font-mono text-xs uppercase shrink-0">Issuer</span>
+                        <span className="text-zinc-200 font-semibold text-right">Infosys Springboard</span>
+                      </div>
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="text-zinc-500 font-mono text-xs uppercase shrink-0">Duration</span>
+                        <span className="text-zinc-200 font-semibold text-right">Jul 15 – Sep 20, 2026</span>
+                      </div>
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="text-zinc-500 font-mono text-xs uppercase shrink-0">Issued On</span>
+                        <span className="text-zinc-200 font-semibold text-right">November 6, 2026</span>
+                      </div>
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="text-zinc-500 font-mono text-xs uppercase shrink-0">Signed By</span>
+                        <span className="text-zinc-200 font-medium text-right">
+                          Satheesha B. Nanjappa
+                          <span className="block text-[11px] text-zinc-500">
+                            SVP &amp; Head, ETA, Infosys Limited
+                          </span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setIsCertOpen(true)}
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-primary text-white text-sm font-semibold shadow-glow hover:opacity-90 transition-opacity cursor-pointer"
+                    >
+                      <ZoomIn className="w-4 h-4" />
+                      View Full Certificate
+                    </button>
+                    <a
+                      href="https://verify.onwingspan.com"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-zinc-200 text-sm font-semibold hover:bg-white/10 hover:text-white transition-colors"
+                    >
+                      Verify Credential
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
 
       </div>
+
+      {/* Full-Screen Certificate Lightbox */}
+      {isCertOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Infosys Springboard Internship Certificate"
+          onClick={() => setIsCertOpen(false)}
+          className="fixed inset-0 z-[100] bg-black/85 flex items-center justify-center p-4 sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-5xl bg-[#0c0c14] border border-white/15 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
+          >
+            <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-3.5 border-b border-white/10">
+              <div className="min-w-0">
+                <h5 className="text-sm sm:text-base font-bold text-white truncate">
+                  Infosys Springboard — Internship 7.0 (B2) Certificate
+                </h5>
+                <p className="text-[11px] font-mono text-zinc-400 truncate">
+                  Scan QR code to verify at verify.onwingspan.com
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <a
+                  href="/images/internship-certificate.png"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-zinc-200 text-xs font-semibold hover:bg-white/10 transition-colors"
+                >
+                  Open Image
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setIsCertOpen(false)}
+                  aria-label="Close certificate preview"
+                  className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+            <div className="p-3 sm:p-5 overflow-auto bg-[#050507] flex items-center justify-center">
+              <img
+                src="/images/internship-certificate.png"
+                alt="Infosys Springboard Internship 7.0 (B2) Certificate of Completion presented to Logeshwaran V"
+                className="w-full h-auto max-h-[75vh] object-contain rounded-lg bg-white"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

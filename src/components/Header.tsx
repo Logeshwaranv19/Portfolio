@@ -7,7 +7,7 @@ export function Header() {
 
   const navLinks = [
     ['#about', 'About'],
-    ['#experience', 'Experience'],
+    ['#experience', 'Internship'],
     ['#projects', 'Projects'],
     ['#contact', 'Contact'],
   ];
